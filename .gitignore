@@ -1,0 +1,8 @@
+﻿# binare dhe dalje te perkohshme (rindertohen nga kodi)
+bin/
+*.exe
+__pycache__/
+results/logs/
+kaggle/output/
+# arkiva per Kaggle ndertohet nga projekti
+kaggle/torso-dataset.zip

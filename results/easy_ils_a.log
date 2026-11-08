@@ -1,0 +1,8 @@
+graph n=1357 m=2280
+w=1: best k=273 (t=1084) evals=16472 iters=1197 40.0s
+w=2: best k=289 (t=1068) evals=14009 iters=881 40.0s
+w=3: best k=313 (t=1044) evals=14073 iters=856 40.0s
+w=4: best k=345 (t=1012) evals=12571 iters=626 40.0s
+w=5: best k=385 (t=972) evals=8970 iters=420 40.0s
+w=6: best k=433 (t=924) evals=7407 iters=331 40.0s
+w=7: best k=490 (t=867) evals=5858 iters=276 40.0s

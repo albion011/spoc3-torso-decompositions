@@ -1,0 +1,5 @@
+graph n=226 m=421
+twin classes: 226
+w=12: best k=79 (t=147) evals=42920 iters=5879 15.0s
+w=13: best k=92 (t=134) evals=36476 iters=4617 15.0s
+w=14: best k=108 (t=118) evals=31867 iters=4086 15.0s

@@ -1,0 +1,4 @@
+ls data/hard.gr results/hard_ils_c0.txt 60 500 0,40,80,120,160,200,240,280,320,360,400,440,480 1 submissions/hard_init.txt # hard_c0
+ls data/hard.gr results/hard_ils_c10.txt 60 510 10,50,90,130,170,210,250,290,330,370,410,450,490 1 submissions/hard_init.txt # hard_c10
+ls data/hard.gr results/hard_ils_c20.txt 60 520 20,60,100,140,180,220,260,300,340,380,420,460 1 submissions/hard_init.txt # hard_c20
+ls data/hard.gr results/hard_ils_c30.txt 60 530 30,70,110,150,190,230,270,310,350,390,430,470 1 submissions/hard_init.txt # hard_c30

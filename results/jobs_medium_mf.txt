@@ -1,0 +1,2 @@
+baseline data/medium.gr results/medium_mf_s1.txt 40 31 12 # medium_mf_s1
+baseline data/medium.gr results/medium_mf_s2.txt 40 32 12 # medium_mf_s2

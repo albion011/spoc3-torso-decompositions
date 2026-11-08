@@ -1,0 +1,4 @@
+ls data/hard.gr results/hard_cm_w20.txt 120 720 20 1 submissions/hard_init.txt # hard_cm_w20
+ls data/hard.gr results/hard_cm_w60.txt 120 760 60 1 submissions/hard_init.txt # hard_cm_w60
+ls data/hard.gr results/hard_cm_w110.txt 120 810 110 1 submissions/hard_init.txt # hard_cm_w110
+ls data/hard.gr results/hard_cm_w130.txt 120 830 130 1 submissions/hard_init.txt # hard_cm_w130

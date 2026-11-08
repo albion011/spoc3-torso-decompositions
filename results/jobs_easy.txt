@@ -1,0 +1,15 @@
+ls data/easy.gr results/easy_ils_w9_s1.txt 150 1009 9 3 submissions/easy_init.txt # easy_w9_s1
+ls data/easy.gr results/easy_ils_w9_s2.txt 150 2009 9 3 submissions/easy_init.txt # easy_w9_s2
+ls data/easy.gr results/easy_ils_w9_s3.txt 150 3009 9 3 submissions/easy_init.txt # easy_w9_s3
+ls data/easy.gr results/easy_ils_w11_s1.txt 150 1011 11 3 submissions/easy_init.txt # easy_w11_s1
+ls data/easy.gr results/easy_ils_w11_s2.txt 150 2011 11 3 submissions/easy_init.txt # easy_w11_s2
+ls data/easy.gr results/easy_ils_w11_s3.txt 150 3011 11 3 submissions/easy_init.txt # easy_w11_s3
+ls data/easy.gr results/easy_ils_w12_s1.txt 150 1012 12 3 submissions/easy_init.txt # easy_w12_s1
+ls data/easy.gr results/easy_ils_w12_s2.txt 150 2012 12 3 submissions/easy_init.txt # easy_w12_s2
+ls data/easy.gr results/easy_ils_w12_s3.txt 150 3012 12 3 submissions/easy_init.txt # easy_w12_s3
+ls data/easy.gr results/easy_ils_w13_s1.txt 150 1013 13 3 submissions/easy_init.txt # easy_w13_s1
+ls data/easy.gr results/easy_ils_w13_s2.txt 150 2013 13 3 submissions/easy_init.txt # easy_w13_s2
+ls data/easy.gr results/easy_ils_w13_s3.txt 150 3013 13 3 submissions/easy_init.txt # easy_w13_s3
+ls data/easy.gr results/easy_ils_w14_s1.txt 150 1014 14 3 submissions/easy_init.txt # easy_w14_s1
+ls data/easy.gr results/easy_ils_w14_s2.txt 150 2014 14 3 submissions/easy_init.txt # easy_w14_s2
+ls data/easy.gr results/easy_ils_w14_s3.txt 150 3014 14 3 submissions/easy_init.txt # easy_w14_s3

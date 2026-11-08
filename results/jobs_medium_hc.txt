@@ -1,0 +1,2 @@
+hubcut data/medium.gr results/medium_hubcut_K9.txt 300000 9 5,10,20,30,40,50,60,70,80,90,100 9 # medium_hc_K9
+hubcut data/medium.gr results/medium_hubcut_K10.txt 300000 10 5,10,20,30,40,50,60,70,80,90,100 10 # medium_hc_K10
