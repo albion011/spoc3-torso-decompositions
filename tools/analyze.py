@@ -3,7 +3,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-DATA = Path(__file__).parent / "data"
+DATA = Path(__file__).resolve().parent.parent / "data"
 
 
 def load(name):

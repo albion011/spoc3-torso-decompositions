@@ -159,7 +159,7 @@ struct Builder {
         std::vector<int> d2, p2;
         if (!el.run(x, d2, p2, CAP)) {
             // reorder S greedily by minimum current degree (only S vertices eliminated)
-            reorderS(S, inT);
+            reorderS(S);
             x.clear();
             x.insert(x.end(), S.begin(), S.end());
             x.insert(x.end(), Q.begin(), Q.end());
@@ -174,7 +174,7 @@ struct Builder {
     }
 
     // min-degree elimination restricted to the vertex set S (bitset implementation)
-    void reorderS(std::vector<int>& S, const std::vector<char>& inT) {
+    void reorderS(std::vector<int>& S) {
         int n = g.n, W = g.W;
         std::vector<u64> work(g.mat), alive(W, 0), nb(W);
         for (int v = 0; v < n; v++) alive[v >> 6] |= 1ULL << (v & 63);
@@ -204,6 +204,5 @@ struct Builder {
                 }
         }
         S = out;
-        (void)inT;
     }
 };

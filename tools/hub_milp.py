@@ -19,8 +19,7 @@ from scipy.optimize import Bounds, LinearConstraint, milp
 from scipy.sparse import coo_matrix
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-from analyze import core_numbers, load  # noqa: E402
+from analyze import core_numbers, load
 
 
 def main():
