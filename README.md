@@ -2,14 +2,15 @@
 
 Zgjidhje për sfidën [SpOC 3: Torso Decompositions](https://optimise.esa.int/challenge/spoc-3-torso-decompositions/About)
 të Advanced Concepts Team (ESA). Raporti i plotë: [RAPORTI.md](RAPORTI.md).
+Shpjegimi i kodit: [KODI.md](KODI.md).
 
 ## Rezultatet finale (të verifikuara me vlerësuesin e pavarur)
 
 | Problemi (`problem` id) | Skedari i dorëzimit | Rezultati ynë | #1 në tabelë | Pozita |
 |---|---|---|---|---|
 | `small-graph` (easy)  | [submissions/easy.json](submissions/easy.json)     | **−1 829 923** | −1 829 919 | **1** |
-| `medium-graph`        | [submissions/medium.json](submissions/medium.json) | −1 720 919     | −1 745 122 | ~6 |
-| `large-graph` (hard)  | [submissions/hard.json](submissions/hard.json)     | **−5 488 125** | −5 493 062 | ~3 |
+| `medium-graph`        | [submissions/medium.json](submissions/medium.json) | −1 726 891     | −1 745 122 | ~5 |
+| `large-graph` (hard)  | [submissions/hard.json](submissions/hard.json)     | **−5 491 165** | −5 493 062 | ~2 |
 
 Skedarët `.json` janë në formatin zyrtar (`decisionVector`, `problem`, `challenge`) dhe
 mund të ngarkohen direkt në faqen e sfidës. Në tetor 2026 serveri i ESA-s refuzonte çdo
@@ -40,7 +41,7 @@ tools/           skriptet Python
   verify.py          verifikues i pavarur (port NumPy i vlerësuesit zyrtar) + HV
   build_submission.py  bashkon rezultatet, zgjedh 20 pikat me DP, shkruan JSON
   hub_milp.py        modeli i saktë MILP (një hub), HiGHS përmes SciPy
-  multihub_milp.py   modeli MILP me disa hub-e (eksperimental)
+  shembull.py        shembull mësimor i bërthamës së algoritmit
   run_parallel.py    ekzekuton shumë punë paralelisht
   analyze*.py, blocks.py, probe_medium.py, dissect_hard.py, tw_lower.py  analiza
   plot_graph.py, plot_fronts.py  figurat

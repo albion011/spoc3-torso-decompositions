@@ -20,8 +20,8 @@ me numra të plotë (MILP). Të gjitha zgjidhjet u verifikuan me një vlerësues
 | Problemi | Rezultati ynë | #1 në tabelë (në kohën e punës) | Pozita e përafërt |
 |---|---|---|---|
 | small-graph (easy) | **−1 829 923** | −1 829 919 (Spacekangaroos) | **1** |
-| medium-graph | −1 720 919 | −1 745 122 (Team HRI) | ~6 |
-| large-graph (hard) | **−5 488 125** | −5 493 062 (Spacekangaroos) | ~3 |
+| medium-graph | −1 726 891 | −1 745 122 (Team HRI) | ~5 |
+| large-graph (hard) | **−5 491 165** | −5 493 062 (Spacekangaroos) | ~2 |
 
 Në grafin *easy* rezultati ynë është më i mirë se rezultati më i mirë publik.
 
@@ -124,8 +124,8 @@ Problemi dekompozohet sipas blloqeve: $k(w)=257+\sum_{k\le w}k^2+\sum_{k>w} g_k(
 **medium** — një pjesë e madhe (1064 kulme) me shkallë $4j+1$ dhe me $10j$ trekëndësha për kulm:
 është një "fryrje" $H[K_2]$ (çdo nyje e $H$ zëvendësohet me dy kulme binjake), ku $H$ është një graf
 i rastësishëm i përbërë nga trekëndësha; plus një grumbull i dendur (275 kulme, numri i klikës 26)
-dhe një unazë klikash të vogla (`figures/medium.png`). Prandaj $\mathrm{tw}(G)=2\,\mathrm{tw}(H)+1$
-dhe gjerësia e plotë që gjetëm, 261, është tek siç pritet.
+dhe një unazë klikash të vogla (`figures/medium.png`). Gjerësia më e vogël e plotë
+që gjetëm për të gjithë grafin është 258.
 
 **hard** — tre **klika të mbjella** $K_{300},K_{400},K_{500}$ (dendësi 1.0) dhe një periferi e rrallë
 (1226 kulme, 25 komponentë pothuajse-pemë). Shumë kulme të klikave nuk kanë asnjë fqinj jashtë
@@ -195,13 +195,13 @@ i këndit — rreshti i parë i plotë + trekëndëshi mbi diagonalen kryesore (
 Eksperimentet mbi rrjeta të izoluara (`data/grid8..15.gr`, 2 fillime × të gjitha $(k,w)$) nuk gjetën
 asgjë përtej kësaj formule. Sipërfaqja e pambuluar: $A=11\,526$ (më i miri publik: 11 530).
 
-### medium (−1 720 919)
-Pikat: (10,1346) (20,1319) (30,1286) (40,1258) (60,1197) (76,1149) (97,1053) (110,900) (123,817)
-(138,774) (150,740) (172,700) (185,679) (200,599) (219,562) (229,538) (240,489) (249,414) (255,340) (261,0).
+### medium (−1 726 891)
+Pikat: (10,1346) (30,1278) (50,1219) (70,1157) (80,1124) (90,1061) (100,1021) (110,844) (130,794)
+(140,748) (160,712) (170,684) (190,634) (200,599) (210,565) (220,519) (230,479) (240,437) (250,365) (258,0).
 
-### hard (−5 488 125)
-Pikat: (20,2276) (30,2199) (50,2066) (80,1638) (100,1319) (110,1245) (130,1155) (160,872) (180,760)
-(200,673) (220,596) (240,500) (260,435) (280,364) (310,278) (340,218) (370,158) (400,99) (450,49) (499,0).
+### hard (−5 491 165)
+Pikat: (20,2275) (40,2132) (60,1936) (80,1638) (90,1469) (100,1318) (110,1244) (130,1155) (160,868)
+(180,759) (200,673) (230,535) (250,461) (280,364) (310,278) (340,218) (370,158) (400,99) (450,49) (499,0).
 
 Për $w\ge 310$ pragjet janë **të barabarta me kufirin e poshtëm të klikave**, pra optimale;
 gjerësia 499 e pikës $t=0$ është gjithashtu optimale.
@@ -213,7 +213,8 @@ gjerësia 499 e pikës $t=0$ është gjithashtu optimale.
 | + frontier sweep | −1 829 915 | — | — |
 | + ILS (orakull, normalizim, binjakë) | −1 829 923 | −1 719 795 | −5 427 126 |
 | + lëvizje të përbëra, hint-orders, min-fill periodik | — | −1 720 919 | −5 437 645 |
-| + modeli hub (min-cut + SA), MILP, ILS në gjerësitë e mesme | — | — | **−5 488 125** |
+| + modeli hub (min-cut + SA), MILP, ILS në gjerësitë e mesme | — | — | −5 488 125 |
+| + më shumë kohë llogaritjeje (MILP 240 s, ILS 240 s për gjerësi) | — | **−1 726 891** | **−5 491 165** |
 
 ---
 
@@ -225,13 +226,12 @@ gjerësia 499 e pikës $t=0$ është gjithashtu optimale.
   përdorim asnjë "boshllëk" të vlerësuesit.
 
 ## 7. Kufizimet dhe puna e mëtejshme
-* **medium** mbetet ~24 000 njësi sipërfaqeje pas #1. Bërthama e rastësishme ka treewidth të lartë
+* **medium** mbetet ~18 000 njësi sipërfaqeje pas #1. Bërthama e rastësishme ka treewidth të lartë
   dhe heuristikat (min-fill) janë larg optimumit; hapi tjetër do të ishte një heuristikë më e fortë
   treewidth (p.sh. kërkim lokal/tabu mbi renditjet e eliminimit, ose ndarje me prerje rrjedhe) e
   përdorur si orakull, duke punuar mbi grafin e kuocientit $H$.
-* **hard**, gjerësitë 20–160: modeli MILP me disa hub-e (`tools/multihub_milp.py`) është formuluar,
-  por me 120 s nuk konvergjoi (për $w=210$ dha 1017 kundrejt 632 të ILS); me më shumë kohë ose me
-  zgjidhje fillestare ai mund të mbyllë pjesën e mbetur të diferencës (~5 000 njësi) me #1.
+* **hard** mbetet ~1 900 njësi pas #1, kryesisht te gjerësitë e vogla dhe të mesme. Modeli MILP me
+  një hub nuk konvergjon për disa gjerësi brenda 240 s; një model me disa hub-e mund të ndihmojë.
 * Rezultatet varen nga koha e llogaritjes (laptop me 4 bërthama, MinGW g++ 6.3).
 
 ## 8. Referenca

@@ -77,8 +77,9 @@ që arrihen përmes kulmeve me shkallë ≤ w (bashkësia Q), dhe shtojmë `N+(q
 | `sweep.hpp` | Renditje e ndërtuar nga fundi: zgjidh kulmin që e mban kufirin sa më të vogël. Optimale për rrjetat e grafit easy. | `Sweep::run` |
 | `torso_ls.hpp` | Për një bashkësi T: ndërton grafin torso dhe gjen një renditje të mirë të tij. Kthen pjesën e T që është e vlefshme për gjerësinë w. | `buildTorso`, `evaluate`, `bestRegion` |
 | `ils.hpp` | Kërkimi lokal i iteruar: provo të shtosh një kulm fqinj në T; nëse torso rritet, mbaje; kur ngec, hiq disa kulme rastësisht dhe vazhdo. | `ILS::run`, `Twins` |
+| `hubcut.hpp` | Vetëm për grafin hard: gjen prerje të vogla që ndajnë klikat nga pjesa tjetër (prerje minimale dhe kërkim i rastësishëm). | `HubCut::minCut`, `HubCut::solve` |
 | `front.hpp` | Mban torso-n më të mirë për çdo gjerësi dhe llogarit rezultatin. | `Archive`, `selectPoints` |
-| `main.cpp` | Lidh gjithçka: komandat `baseline`, `ls`, `certify`, `eval`. | `main` |
+| `main.cpp` | Lidh gjithçka: komandat `baseline`, `ls`, `hubcut`, `certify`, `eval`. | `main` |
 
 ### Pse matricë bitesh?
 Fqinjësia e çdo kulmi ruhet si një varg bitesh (biti `u` është 1 nëse `u` është fqinj).
