@@ -223,9 +223,50 @@ int main(int argc, char** argv) {
             if (best) {
                 for (int i = bt; i < g.n; i++) { T0[(*best)[i]] = 1; hint.push_back((*best)[i]); }
             } else T0[rng.below(g.n)] = 1;
+            // downward seeding: a known solution of a larger width, trimmed to its best region
+            // of width <= w, can beat every solution found directly at w
+            {
+                std::map<int, size_t> widest;   // width -> init solution with the largest torso
+                for (size_t i = 0; i < init.size(); i++) {
+                    int iw = initFit[i].first;
+                    if (iw <= w || iw > w + 80) continue;
+                    auto it = widest.find(iw);
+                    if (it == widest.end() || initFit[i].second < initFit[it->second].second) widest[iw] = i;
+                }
+                TorsoLS ev(g);
+                ev.oracle = oracle & 7;
+                for (auto& kv : widest) {
+                    const std::vector<int>& x = init[kv.second];
+                    std::vector<int> h(x.begin() + initFit[kv.second].second, x.begin() + g.n), ro;
+                    std::vector<char> T(g.n, 0), reg;
+                    for (int v : h) T[v] = 1;
+                    int k = ev.evaluate(T, w, rng, &reg, &h, &ro);
+                    if (k > bestInit) {
+                        fprintf(stderr, "w=%d: seeded from width %d -> %d (direct %d)\n", w, kv.first, k, bestInit);
+                        bestInit = k; T0 = reg; hint = ro; best = &x;
+                    }
+                }
+            }
             ILS ils(g, twins);
             ils.ev.oracle = oracle & 7;               // 1 min-degree, 2 sweep, 4 min-fill
             if (oracle & 8) ils.minFillPeriod = 10;   // periodic min-fill re-ordering
+            if (oracle & 16) {                        // repair the nearest wider solution down to w
+                size_t ri = init.size();
+                for (size_t i = 0; i < init.size(); i++) {
+                    if (initFit[i].first <= w || g.n - initFit[i].second <= bestInit + 20) continue;
+                    if (ri == init.size() || initFit[i].first < initFit[ri].first ||
+                        (initFit[i].first == initFit[ri].first && initFit[i].second < initFit[ri].second)) ri = i;
+                }
+                if (ri < init.size()) {
+                    const std::vector<int>& x = init[ri];
+                    std::vector<int> h(x.begin() + initFit[ri].second, x.begin() + g.n);
+                    std::vector<char> T(g.n, 0);
+                    for (int v : h) T[v] = 1;
+                    ils.repairDown(w, T, h, 4 * (initFit[ri].first - w) + 40, 40, rng);
+                    fprintf(stderr, "w=%d: repair from width %d -> %d (direct %d)\n", w, initFit[ri].first, ils.bestK, bestInit);
+                    if (ils.bestK > bestInit) { bestInit = ils.bestK; T0 = ils.bestT; hint = ils.bestOrd; best = &x; }
+                }
+            }
             ils.run(w, T0, best ? &hint : nullptr, secs, rng);
             std::vector<int> x;
             if (!b.build(ils.bestSigma, w, ils.bestTop, x)) { fprintf(stderr, "build failed w=%d\n", w); continue; }
@@ -237,6 +278,7 @@ int main(int argc, char** argv) {
             fo << "\n";
             fo.flush();
             if (f.first <= w) { prevX = x; prevK = g.n - f.second; }
+            if (f.first <= CAP) { init.push_back(x); initFit.push_back(f); }   // seed for the next widths
         }
         return 0;
     }

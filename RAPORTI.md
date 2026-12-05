@@ -20,10 +20,10 @@ me numra të plotë (MILP). Të gjitha zgjidhjet u verifikuan me një vlerësues
 | Problemi | Rezultati ynë | #1 në tabelë (në kohën e punës) | Pozita e përafërt |
 |---|---|---|---|
 | small-graph (easy) | **−1 829 923** | −1 829 919 (Spacekangaroos) | **1** |
-| medium-graph | −1 726 891 | −1 745 122 (Team HRI) | ~5 |
-| large-graph (hard) | **−5 491 165** | −5 493 062 (Spacekangaroos) | ~2 |
+| medium-graph | −1 728 375 | −1 745 122 (Team HRI) | ~5 |
+| large-graph (hard) | **−5 497 820** | −5 493 062 (Spacekangaroos) | **1** |
 
-Në grafin *easy* rezultati ynë është më i mirë se rezultati më i mirë publik.
+Në grafet *easy* dhe *hard* rezultati ynë është më i mirë se rezultati më i mirë publik.
 
 ---
 
@@ -173,7 +173,17 @@ $$\min |S|\quad \text{s.t.}\quad \text{hub}\subseteq S\cup X,\quad N(S)\subseteq
   me skaj periferik. P.sh. për $w=80$ dha $t=1638$ kundrejt $1916$ të SA-së.
 Zgjidhjet certifikohen nga orakulli i torso-s (`torso certify`) dhe kthehen në vektorë.
 
-### 4.5 Ndërtimi i dorëzimit
+### 4.5 Riparimi poshtë — `ILS::repairDown` në `ils.hpp`
+Te hard, për $w\ge 160$ zgjidhja më e mirë ka tri komponentë të ndarë të $S$ (një për çdo klikë),
+secili me kufirin e vet $\le w+1$, kurse kërkimi i drejtpërdrejtë për $w\le 150$ gjente vetëm
+zgjidhje me një komponent, shumë më të dobëta ($t=1106$ te $w=150$). Riparimi merr zgjidhjen më të
+afërt me gjerësi më të madhe që ka torso më të madhe, dhe largon me lakmi nga $T$ kulmin (një për
+klasë binjake, 40 kandidatë të rastit në kufirin me $S$) që lë rajonin më të madh të vlefshëm për
+$w$; barazimet zgjidhen me shumën më të vogël të tepricës së shkallëve $\sum\max(0,d(v)-w)$.
+Ndalet kur $T$ bëhet e vlefshme. Struktura me tri komponentë ruhet: te $w=150$, $t$ ra nga 1106
+në 905. Gjerësitë përpunohen në rend zbritës, dhe çdo zgjidhje e re bëhet pikënisje për tjetrën.
+
+### 4.6 Ndërtimi i dorëzimit
 Të gjitha zgjidhjet (një vektor për rresht në `results/`) bashkohen; për çdo gjerësi mbahet pragu
 më i mirë; DP-ja e Vetisë 1 zgjedh ≤ 20 pika; shkruhet JSON-i zyrtar; `verify.py` e rillogarit.
 
@@ -195,13 +205,15 @@ i këndit — rreshti i parë i plotë + trekëndëshi mbi diagonalen kryesore (
 Eksperimentet mbi rrjeta të izoluara (`data/grid8..15.gr`, 2 fillime × të gjitha $(k,w)$) nuk gjetën
 asgjë përtej kësaj formule. Sipërfaqja e pambuluar: $A=11\,526$ (më i miri publik: 11 530).
 
-### medium (−1 726 891)
-Pikat: (10,1346) (30,1278) (50,1219) (70,1157) (80,1124) (90,1061) (100,1021) (110,844) (130,794)
-(140,748) (160,712) (170,684) (190,634) (200,599) (210,565) (220,519) (230,479) (240,437) (250,365) (258,0).
+### medium (−1 728 375)
+Pikat: (10,1346) (25,1296) (40,1251) (55,1205) (70,1142) (80,1101) (90,1061) (100,1021) (110,844)
+(115,813) (130,774) (140,748) (155,719) (170,679) (190,615) (205,578) (220,519) (230,471) (245,402)
+(258,0).
 
-### hard (−5 491 165)
-Pikat: (20,2275) (40,2132) (60,1936) (80,1638) (90,1469) (100,1318) (110,1244) (130,1155) (160,868)
-(180,759) (200,673) (230,535) (250,461) (280,364) (310,278) (340,218) (370,158) (400,99) (450,49) (499,0).
+### hard (−5 497 820)
+Pikat: (20,2275) (40,2102) (55,1957) (70,1718) (90,1469) (100,1318) (110,1244) (130,1068) (150,905)
+(165,824) (185,730) (215,602) (240,494) (265,412) (295,313) (330,238) (360,178) (400,99) (450,49)
+(499,0).
 
 Për $w\ge 310$ pragjet janë **të barabarta me kufirin e poshtëm të klikave**, pra optimale;
 gjerësia 499 e pikës $t=0$ është gjithashtu optimale.
@@ -214,7 +226,8 @@ gjerësia 499 e pikës $t=0$ është gjithashtu optimale.
 | + ILS (orakull, normalizim, binjakë) | −1 829 923 | −1 719 795 | −5 427 126 |
 | + lëvizje të përbëra, hint-orders, min-fill periodik | — | −1 720 919 | −5 437 645 |
 | + modeli hub (min-cut + SA), MILP, ILS në gjerësitë e mesme | — | — | −5 488 125 |
-| + më shumë kohë llogaritjeje (MILP 240 s, ILS 240 s për gjerësi) | — | **−1 726 891** | **−5 491 165** |
+| + më shumë kohë llogaritjeje (MILP 240 s, ILS 240 s për gjerësi) | — | −1 726 891 | −5 491 165 |
+| + riparimi poshtë nga zgjidhje më të gjera (zinxhir zbritës) | — | **−1 728 375** | **−5 497 820** |
 
 ---
 
@@ -226,12 +239,11 @@ gjerësia 499 e pikës $t=0$ është gjithashtu optimale.
   përdorim asnjë "boshllëk" të vlerësuesit.
 
 ## 7. Kufizimet dhe puna e mëtejshme
-* **medium** mbetet ~18 000 njësi sipërfaqeje pas #1. Bërthama e rastësishme ka treewidth të lartë
+* **medium** mbetet ~17 000 njësi sipërfaqeje pas #1. Bërthama e rastësishme ka treewidth të lartë
   dhe heuristikat (min-fill) janë larg optimumit; hapi tjetër do të ishte një heuristikë më e fortë
   treewidth (p.sh. kërkim lokal/tabu mbi renditjet e eliminimit, ose ndarje me prerje rrjedhe) e
   përdorur si orakull, duke punuar mbi grafin e kuocientit $H$.
-* **hard** mbetet ~1 900 njësi pas #1, kryesisht te gjerësitë e vogla dhe të mesme. Modeli MILP me
-  një hub nuk konvergjon për disa gjerësi brenda 240 s; një model me disa hub-e mund të ndihmojë.
+* **hard** është 4 758 njësi para #1 publik; për $w\ge 310$ pikat janë optimale, kurse te gjerësitë e vogla mbeten zgjidhje heuristike.
 * Rezultatet varen nga koha e llogaritjes (laptop me 4 bërthama, MinGW g++ 6.3).
 
 ## 8. Referenca

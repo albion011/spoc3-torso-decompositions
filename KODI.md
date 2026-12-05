@@ -76,7 +76,7 @@ që arrihen përmes kulmeve me shkallë ≤ w (bashkësia Q), dhe shtojmë `N+(q
 | `heuristics.hpp` | Dy renditje klasike: min-degree (elimino kulmin me më pak fqinjë) dhe min-fill (elimino kulmin që shton më pak brinjë). | `Greedy::minDegree`, `Greedy::minFill` |
 | `sweep.hpp` | Renditje e ndërtuar nga fundi: zgjidh kulmin që e mban kufirin sa më të vogël. Optimale për rrjetat e grafit easy. | `Sweep::run` |
 | `torso_ls.hpp` | Për një bashkësi T: ndërton grafin torso dhe gjen një renditje të mirë të tij. Kthen pjesën e T që është e vlefshme për gjerësinë w. | `buildTorso`, `evaluate`, `bestRegion` |
-| `ils.hpp` | Kërkimi lokal i iteruar: provo të shtosh një kulm fqinj në T; nëse torso rritet, mbaje; kur ngec, hiq disa kulme rastësisht dhe vazhdo. | `ILS::run`, `Twins` |
+| `ils.hpp` | Kërkimi lokal i iteruar: provo të shtosh një kulm fqinj në T; nëse torso rritet, mbaje; kur ngec, hiq disa kulme rastësisht dhe vazhdo. | `ILS::run`, `ILS::repairDown`, `Twins` |
 | `hubcut.hpp` | Vetëm për grafin hard: gjen prerje të vogla që ndajnë klikat nga pjesa tjetër (prerje minimale dhe kërkim i rastësishëm). | `HubCut::minCut`, `HubCut::solve` |
 | `front.hpp` | Mban torso-n më të mirë për çdo gjerësi dhe llogarit rezultatin. | `Archive`, `selectPoints` |
 | `main.cpp` | Lidh gjithçka: komandat `baseline`, `ls`, `hubcut`, `certify`, `eval`. | `main` |
@@ -112,6 +112,10 @@ përsërit deri sa mbaron koha:
         nëse evaluate(T + v) jep torso më të madhe: T = ajo; fillo nga e para
     nëse asnjë nuk ndihmoi: hiq disa kulme kufitare rastësisht (perturbim)
 ```
+**Riparimi poshtë** (`repairDown`): nga një zgjidhje më e mirë me gjerësi më të madhe, largo me
+lakmi kulmin që e zvogëlon më pak torso-n, derisa zgjidhja të bëhet e vlefshme për w. Kështu ruhet
+struktura e mirë e zgjidhjes më të gjerë (te hard: tri copa të ndara të S-së).
+
 Kulmet *binjake* (me të njëjtët fqinjë) janë të këmbyeshme, prandaj provohet vetëm një
 përfaqësues për klasë. Kjo e zvogëlon punën shumë te grafi hard (klika me qindra binjakë).
 

@@ -84,6 +84,41 @@ struct ILS {
         return k;
     }
 
+    // Repair a torso of a larger width down to width w: repeatedly drop the T-vertex (one per
+    // twin class, `sample` random candidates on the S-frontier) whose removal leaves the largest
+    // feasible region. Keeps the structure of the wider solution, which plain trimming loses.
+    void repairDown(int w, std::vector<char> T, std::vector<int> ord, int maxSteps, int sample, Rng& rng) {
+        std::vector<char> region, cand;
+        std::vector<int> ro;
+        for (int step = 0; step < maxSteps; step++) {
+            int size = 0;
+            for (char c : T) size += c;
+            std::vector<int> fr;
+            std::vector<char> seen(tw.members.size(), 0);
+            for (int v = 0; v < n; v++) if (T[v] && !seen[tw.classOf[v]])
+                for (int u : g.adj[v]) if (!T[u]) { fr.push_back(v); seen[tw.classOf[v]] = 1; break; }
+            for (int i = (int)fr.size() - 1; i > 0; i--) std::swap(fr[i], fr[rng.below(i + 1)]);
+            if ((int)fr.size() > sample) fr.resize(sample);
+            // key: largest feasible region, ties broken by the smallest total excess degree
+            // (sum of deg - w over the ordering), which still moves when the region is stuck
+            int bestK = -1, bestV = -1;
+            long long bestEx = 0;
+            for (int v : fr) {
+                cand = T; cand[v] = 0;
+                std::vector<int> h(ord);
+                h.erase(std::remove(h.begin(), h.end(), v), h.end());
+                int k = evalAndKeep(cand, w, rng, region, &h, ro);
+                long long ex = 0;
+                for (int u : ev.order) ex += std::max(0, ev.deg[u] - w);
+                if (k > bestK || (k == bestK && ex < bestEx)) { bestK = k; bestV = v; bestEx = ex; }
+            }
+            if (bestV < 0) break;
+            if (bestK >= size - 1) break;            // T minus one vertex is (almost) feasible: done
+            T[bestV] = 0;
+            ord.erase(std::remove(ord.begin(), ord.end(), bestV), ord.end());
+        }
+    }
+
     void run(int w, std::vector<char> T, const std::vector<int>* hint0, double seconds, Rng& rng,
              int verbose = 1) {
         double t0 = wallTime();

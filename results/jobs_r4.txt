@@ -1,0 +1,4 @@
+ls data/hard.gr results/hard_r4_a.txt 60 41 155,150,145,140,135,130,125,120,115,110,105,100 17 results/init_hard.txt # hard_r4_a
+ls data/hard.gr results/hard_r4_b.txt 60 42 95,90,85,80,75,70,65,60,55,50,45,40,35,30,25,20 17 results/init_hard.txt # hard_r4_b
+ls data/hard.gr results/hard_r4_c.txt 60 43 295,285,275,265,255,245,235,225,215,205,195,185,175,165 17 results/init_hard.txt # hard_r4_c
+ls data/medium.gr results/medium_r4_a.txt 60 44 255,250,245,240,235,230,225,220,215,210,205,200,195,190,185,180,175,170,165,160,155,150,145,140,135,130,125,120,115,110,105,100,95,90,85,80,75,70,65,60,55,50,45,40,35,30,25,20,15,10 25 results/init_medium.txt # medium_r4_a

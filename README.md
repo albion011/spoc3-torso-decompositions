@@ -9,8 +9,8 @@ Shpjegimi i kodit: [KODI.md](KODI.md).
 | Problemi (`problem` id) | Skedari i dorëzimit | Rezultati ynë | #1 në tabelë | Pozita |
 |---|---|---|---|---|
 | `small-graph` (easy)  | [submissions/easy.json](submissions/easy.json)     | **−1 829 923** | −1 829 919 | **1** |
-| `medium-graph`        | [submissions/medium.json](submissions/medium.json) | −1 726 891     | −1 745 122 | ~5 |
-| `large-graph` (hard)  | [submissions/hard.json](submissions/hard.json)     | **−5 491 165** | −5 493 062 | ~2 |
+| `medium-graph`        | [submissions/medium.json](submissions/medium.json) | −1 728 375     | −1 745 122 | ~5 |
+| `large-graph` (hard)  | [submissions/hard.json](submissions/hard.json)     | **−5 497 820** | −5 493 062 | **1** |
 
 Skedarët `.json` janë në formatin zyrtar (`decisionVector`, `problem`, `challenge`) dhe
 mund të ngarkohen direkt në faqen e sfidës. Në tetor 2026 serveri i ESA-s refuzonte çdo
